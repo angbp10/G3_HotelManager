@@ -1,0 +1,40 @@
+﻿@model List<G3_HotelManager.Models.Servicio>
+
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header">
+            <h3>Lista de Servicios</h3>
+        </div>
+        <div class="card-body">
+            <a asp-controller="Servicio" asp-action="Nuevo" class="btn btn-primary mb-3">Nuevo Servicio</a>
+
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Precio</th>
+                        <th>Descripción</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var servicio in Model)
+                    {
+                        <tr>
+                            <td>@servicio.Id</td>
+                            <td>@servicio.Nombre</td>
+                            <td>S/. @servicio.Precio.ToString("N2")</td>
+                            <td>@servicio.Descripcion</td>
+                            <td>
+                                <a asp-controller="Servicio" asp-action="Editar" asp-route-id="@servicio.Id" class="btn btn-warning btn-sm">Editar</a>
+                                <a asp-controller="Servicio" asp-action="Eliminar" asp-route-id="@servicio.Id" class="btn btn-danger btn-sm" onclick="return confirm('¿Está seguro de eliminar este servicio?')">Eliminar</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

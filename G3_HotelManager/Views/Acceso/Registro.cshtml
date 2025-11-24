@@ -1,0 +1,42 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+    Layout = null;
+}
+@model G3_HotelManager.ViewModels.UsuarioVM
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registro</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+</head>
+<body>
+    <div class="card">
+        <div class="card-header">
+            Registrarse
+        </div>
+        <div class="card-body">
+            <form asp-controller="Acceso" asp-action="Registro" method="post" autocomplete="off">
+                <input class="form-control mb-3" type="text" placeholder="Nombre" required asp-for="Nombre" autocomplete="name" />
+                <input class="form-control mb-3" type="email" placeholder="Correo" required asp-for="Correo" autocomplete="email" />
+                <input class="form-control mb-3" type="password" placeholder="Contraseña" required asp-for="Contraseña" autocomplete="new-password" />
+                <input class="form-control mb-3" type="password" placeholder="Repite Contraseña" required asp-for="RepetirContraseña" autocomplete="new-password" />
+                <select class="form-select mb-3" asp-for="RolId" required asp-items="@(new SelectList(ViewBag.Roles, "Id", "Nombre"))" autocomplete="off">
+                    <option value="">Selecciona un Rol</option>
+                </select>
+                <div class="d-grid gap-2 mb-3">
+                    <button class="btn btn-primary" type="submit">Registrarse</button>
+                </div>
+            </form>
+            @if (ViewData["Mensaje"] != null)
+            {
+                <div class="alert alert-danger" role="alert">
+                    @ViewData["Mensaje"]
+                </div>
+            }
+            ¿Ya tienes una cuenta? <a asp-controller="Acceso" asp-action="Login">Iniciar Sesión</a>
+        </div>
+    </div>
+</body>
+</html>

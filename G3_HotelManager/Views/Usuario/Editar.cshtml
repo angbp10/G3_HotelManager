@@ -1,0 +1,36 @@
+﻿@model G3_HotelManager.Models.Usuario
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header">
+            <h3>Editar Usuario</h3>
+        </div>
+        <div class="card-body">
+            <form asp-controller="Usuario" asp-action="Editar" method="post" autocomplete="off">
+                <input asp-for="Id" type="hidden" />
+                <div class="mb-3">
+                    <label asp-for="NombreUsuario" class="form-label">Nombre</label>
+                    <input asp-for="NombreUsuario" class="form-control" type="text" required autocomplete="name" />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Correo" class="form-label">Correo</label>
+                    <input asp-for="Correo" class="form-control" type="email" required autocomplete="email" />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Contraseña" class="form-label">Contraseña</label>
+                    <input asp-for="Contraseña" class="form-control" type="password" required autocomplete="new-password" />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="RolId" class="form-label">Rol</label>
+                    <select asp-for="RolId" class="form-select" required asp-items="@(new SelectList(ViewBag.Roles, "Id", "Nombre"))" autocomplete="off">
+                        <option value="">Seleccione un rol</option>
+                    </select>
+                </div>
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary">Actualizar</button>
+                    <a asp-controller="Usuario" asp-action="Lista" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

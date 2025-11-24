@@ -1,0 +1,45 @@
+﻿@model List<G3_HotelManager.Models.Factura>
+
+
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header">
+            <h3>Lista de Facturas</h3>
+        </div>
+        <div class="card-body">
+            <a asp-controller="Factura" asp-action="Nuevo" class="btn btn-primary mb-3">Nueva Factura</a>
+
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Fecha Emisión</th>
+                        <th>Total</th>
+                        <th>Método Pago</th>
+                        <th>Estado</th>
+                        <th>Reserva ID</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var factura in Model)
+                    {
+                        <tr>
+                            <td>@factura.Id</td>
+                            <td>@factura.FechaEmision.ToString("dd/MM/yyyy")</td>
+                            <td>S/. @factura.Total.ToString("N2")</td>
+                            <td>@factura.MetodoPago</td>
+                            <td>@factura.Estado</td>
+                            <td>@factura.Reserva.Id</td>
+                            <td>
+                                <a asp-controller="Factura" asp-action="Editar" asp-route-id="@factura.Id" class="btn btn-warning btn-sm">Editar</a>
+                                <a asp-controller="Factura" asp-action="Eliminar" asp-route-id="@factura.Id" class="btn btn-danger btn-sm" onclick="return confirm('¿Está seguro de eliminar esta factura?')">Eliminar</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
